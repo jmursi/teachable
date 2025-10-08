@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachable Machine Learning</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            overflow-x: hidden;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .slides-container {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 80vh;
+        }
+        
+        .slide {
+            min-width: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-y: auto;
+        }
+        
+        .slide-title {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: #1a2a6c;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+            border-bottom: 3px solid #fdbb2d;
+            padding-bottom: 10px;
+            width: 100%;
+        }
+        
+        .slide-content {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .slide-content ul, .slide-content ol {
+            text-align: left;
+            margin-left: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .slide-content li {
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background-color: #ffeb3b;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            text-align: left;
+            margin: 15px 0;
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background-color: #1a2a6c;
+            color: white;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #fdbb2d;
+            color: #1a2a6c;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background-color: #ffcc44;
+            transform: translateY(-2px);
+        }
+        
+        .slide-counter {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            height: 5px;
+            background-color: #fdbb2d;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        
+        .key-concept {
+            background-color: #e3f2fd;
+            border-left: 5px solid #1a2a6c;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        
+        .activity-box {
+            background-color: #e8f5e9;
+            border: 2px solid #4caf50;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            width: 90%;
+        }
+        
+        .demo-step {
+            background-color: #fff3e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: left;
+            border-left: 5px solid #ff9800;
+        }
+        
+        .reflection-question {
+            background-color: #fce4ec;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: left;
+            border-left: 5px solid #e91e63;
+        }
+        
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+            }
+            
+            .slide-title {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar"></div>
+        <div class="slides-container">
+            <!-- Slide 1: Title -->
+            <div class="slide">
+                <h1 class="slide-title">Teachable Machine Learning</h1>
+                <div class="slide-content">
+                    <p>An Interactive Introduction to Machine Learning</p>
+                    <div class="key-concept">
+                        <p><strong>Focus:</strong> Understanding how machine learning models learn from data</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 2: Lesson Objectives -->
+            <div class="slide">
+                <h1 class="slide-title">🎯 Lesson Objectives</h1>
+                <div class="slide-content">
+                    <p>By the end of this session, you will be able to:</p>
+                    <ul>
+                        <li>Understand how machine learning models learn from data</li>
+                        <li>Train a simple image/sound/pose classification model using Google's Teachable Machine</li>
+                        <li>Export and use your trained model in a web project</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 3: What is Machine Learning? -->
+            <div class="slide">
+                <h1 class="slide-title">What is Machine Learning?</h1>
+                <div class="slide-content">
+                    <p>Machine Learning is a subset of artificial intelligence where systems learn patterns from data instead of being explicitly programmed.</p>
+                    <div class="key-concept">
+                        <p><strong>Key Idea:</strong> Instead of telling a computer exactly what to do, we show it examples and let it figure out the patterns.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 4: Machine Learning Examples -->
+            <div class="slide">
+                <h1 class="slide-title">Machine Learning in Everyday Life</h1>
+                <div class="slide-content">
+                    <ul>
+                        <li>Spam filters in your email</li>
+                        <li>Image recognition in social media</li>
+                        <li>Speech-to-text on your phone</li>
+                        <li>Recommendation systems (Netflix, YouTube)</li>
+                        <li>Virtual assistants (Siri, Alexa, Google Assistant)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 5: Types of ML Tasks -->
+            <div class="slide">
+                <h1 class="slide-title">Types of Machine Learning Tasks</h1>
+                <div class="slide-content">
+                    <div class="demo-step">
+                        <h3>Classification (Teachable Machine focuses on this)</h3>
+                        <p>Categorizing inputs into predefined classes</p>
+                    </div>
+                    <div class="demo-step">
+                        <h3>Regression</h3>
+                        <p>Predicting continuous numerical values</p>
+                    </div>
+                    <div class="demo-step">
+                        <h3>Clustering</h3>
+                        <p>Grouping similar data points together</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 6: How ML Works - Simplified -->
+            <div class="slide">
+                <h1 class="slide-title">How Machine Learning Works</h1>
+                <div class="slide-content">
+                    <div class="demo-step">
+                        <h3>1. Collect Data</h3>
+                        <p>Gather examples for the model to learn from</p>
+                    </div>
+                    <div class="demo-step">
+                        <h3>2. Train Model</h3>
+                        <p>The model adjusts its parameters to find patterns</p>
+                    </div>
+                    <div class="demo-step">
+                        <h3>3. Test Model</h3>
+                        <p>Evaluate how well the model performs on new data</p>
+                    </div>
+                    <div class="demo-step">
+                        <h3>4. Use Model</h3>
+                        <p>Deploy the model to make predictions on real data</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 7: Bias and Data Quality -->
+            <div class="slide">
+                <h1 class="slide-title">Bias and Data Quality</h1>
+                <div class="slide-content">
+                    <p>"Garbage in, garbage out" - The quality of your data directly impacts your model's performance.</p>
+                    <div class="key-concept">
+                        <p><strong>Important:</strong> Diverse and clean data matters! Biased data leads to biased models.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 8: Introduction to Teachable Machine -->
+            <div class="slide">
+                <h1 class="slide-title">Introducing Teachable Machine</h1>
+                <div class="slide-content">
+                    <p>Teachable Machine is a web-based tool that makes creating machine learning models fast, easy, and accessible to everyone.</p>
+                    <div class="activity-box">
+                        <p><strong>No coding required!</strong> Perfect for beginners to understand ML concepts.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 9: Accessing Teachable Machine -->
+            <div class="slide">
+                <h1 class="slide-title">Step 1: Access Teachable Machine</h1>
+                <div class="slide-content">
+                    <p>Visit: <span class="highlight">https://teachablemachine.withgoogle.com/</span></p>
+                    <div class="key-concept">
+                        <p>The platform runs entirely in your browser - no installation required!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 10: Choosing a Project Type -->
+            <div class="slide">
+                <h1 class="slide-title">Step 2: Choose a Project Type</h1>
+                <div class="slide-content">
+                    <p>Teachable Machine supports three types of projects:</p>
+                    <ul>
+                        <li>Image Project (uses webcam or uploaded images)</li>
+                        <li>Audio Project (uses microphone)</li>
+                        <li>Pose Project (detects body positions)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 11: Image Project Setup -->
+            <div class="slide">
+                <h1 class="slide-title">Image Project: Setting Up Classes</h1>
+                <div class="slide-content">
+                    <p>For our demo, we'll create an image classification project with two classes:</p>
+                    <div class="demo-step">
+                        <h3>Class 1: "Thumbs Up"</h3>
+                    </div>
+                    <div class="demo-step">
+                        <h3>Class 2: "Thumbs Down"</h3>
+                    </div>
+                    <div class="key-concept">
+                        <p>Classes represent the categories your model will learn to distinguish between.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 12: Capturing Training Images -->
+            <div class="slide">
+                <h1 class="slide-title">Step 3: Capture Training Images</h1>
+                <div class="slide-content">
+                    <p>For each class, capture 20-30 images using your webcam:</p>
+                    <ul>
+                        <li>Vary angles, lighting, and positions</li>
+                        <li>Include different backgrounds</li>
+                        <li>Make sure examples are clear and consistent</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 13: Data Quality Tips -->
+            <div class="slide">
+                <h1 class="slide-title">Data Collection Best Practices</h1>
+                <div class="slide-content">
+                    <ul>
+                        <li>Collect diverse examples (different angles, lighting)</li>
+                        <li>Ensure consistent representation of each class</li>
+                        <li>Avoid similar backgrounds that might confuse the model</li>
+                        <li>Include edge cases and variations</li>
+                    </ul>
+                    <div class="key-concept">
+                        <p><strong>Remember:</strong> Your model can only be as good as your training data!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 14: Training the Model -->
+            <div class="slide">
+                <h1 class="slide-title">Step 4: Train Your Model</h1>
+                <div class="slide-content">
+                    <p>Click the "Train Model" button to start the training process.</p>
+                    <div class="key-concept">
+                        <p><strong>Behind the scenes:</strong> Teachable Machine uses a neural network that adjusts its parameters to recognize patterns in your images.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 15: Understanding Neural Networks -->
+            <div class="slide">
+                <h1 class="slide-title">What's a Neural Network?</h1>
+                <div class="slide-content">
+                    <p>A neural network is a computing system inspired by the human brain.</p>
+                    <ul>
+                        <li>It consists of interconnected nodes (neurons)</li>
+                        <li>These connections have weights that adjust during training</li>
+                        <li>The network learns by adjusting these weights to minimize errors</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 16: Testing Your Model -->
+            <div class="slide">
+                <h1 class="slide-title">Step 5: Test Your Model</h1>
+                <div class="slide-content">
+                    <p>Once training is complete, use the preview panel to test your model in real-time.</p>
+                    <div class="key-concept">
+                        <p>The output shows confidence percentages for each class - how sure the model is about its prediction.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 17: Interpreting Model Output -->
+            <div class="slide">
+                <h1 class="slide-title">Interpreting Model Predictions</h1>
+                <div class="slide-content">
+                    <p>When you see output like:</p>
+                    <div class="code-block">
+                        Class 1: 49%<br>
+                        Class 2: 51%
+                    </div>
+                    <p>This means the model is uncertain, giving almost equal probability to both classes.</p>
+                    <div class="key-concept">
+                        <p><strong>Interpretation:</strong> The model sees features of both categories in the input, or the current view is ambiguous.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 18: Improving Model Accuracy -->
+            <div class="slide">
+                <h1 class="slide-title">Improving Your Model's Accuracy</h1>
+                <div class="slide-content">
+                    <p>If your model isn't performing well, try these strategies:</p>
+                    <ul>
+                        <li>Collect more diverse training samples</li>
+                        <li>Ensure clear distinction between classes</li>
+                        <li>Add a "neutral" class for background/no gesture</li>
+                        <li>Use the "Advanced" options to adjust training parameters</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 19: Exporting Your Model -->
+            <div class="slide">
+                <h1 class="slide-title">Step 6: Export Your Model</h1>
+                <div class="slide-content">
+                    <p>Once satisfied with your model, click "Export Model" to use it in your own projects.</p>
+                    <div class="key-concept">
+                        <p>Teachable Machine exports to TensorFlow.js, a JavaScript library for machine learning in the browser.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 20: Using Your Model in a Web Project -->
+            <div class="slide">
+                <h1 class="slide-title">Using Your Model in a Web Project</h1>
+                <div class="slide-content">
+                    <p>Teachable Machine provides code snippets to embed your model:</p>
+                    <div class="code-block">
+                        // Sample code for using your model<br>
+                        async function predict() {<br>
+                        &nbsp;&nbsp;const model = await tf.loadLayersModel('model.json');<br>
+                        &nbsp;&nbsp;// Use model for predictions<br>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 21: Audio Project Extension -->
+            <div class="slide">
+                <h1 class="slide-title">Extension: Audio Projects</h1>
+                <div class="slide-content">
+                    <p>Try creating an audio classification model:</p>
+                    <ul>
+                        <li>Recognize different sounds or voice commands</li>
+                        <li>Classify music genres or instruments</li>
+                        <li>Detect specific audio patterns</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 22: Pose Project Extension -->
+            <div class="slide">
+                <h1 class="slide-title">Extension: Pose Projects</h1>
+                <div class="slide-content">
+                    <p>Pose projects detect body positions and movements:</p>
+                    <ul>
+                        <li>Track exercise movements</li>
+                        <li>Create gesture-based controls</li>
+                        <li>Monitor posture or dance moves</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 23: Comparing Model Accuracy -->
+            <div class="slide">
+                <h1 class="slide-title">Experiment: Compare Model Accuracy</h1>
+                <div class="slide-content">
+                    <p>Try these experiments to understand model performance:</p>
+                    <ul>
+                        <li>Train with different numbers of samples</li>
+                        <li>Compare models with varied training data quality</li>
+                        <li>Test how the model handles edge cases</li>
+                    </ul>
+                    <div class="activity-box">
+                        <p><strong>Activity:</strong> Create two models with different training data and compare their accuracy.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 24: Real-World Applications -->
+            <div class="slide">
+                <h1 class="slide-title">Real-World Applications</h1>
+                <div class="slide-content">
+                    <p>How can these models be used in real applications?</p>
+                    <ul>
+                        <li>Accessibility tools (gesture control for people with disabilities)</li>
+                        <li>Safety monitoring systems</li>
+                        <li>Interactive art installations</li>
+                        <li>Educational tools</li>
+                        <li>Smart home controls</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Slide 25: Reflection: Data and Purpose -->
+            <div class="slide">
+                <h1 class="slide-title">Reflection: Data and Purpose</h1>
+                <div class="slide-content">
+                    <div class="reflection-question">
+                        <h3>What kind of data did we use, and why was it important for our model?</h3>
+                    </div>
+                    <div class="reflection-question">
+                        <h3>How does the quality and diversity of data affect model performance?</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 26: Reflection: Model Limitations -->
+            <div class="slide">
+                <h1 class="slide-title">Reflection: Model Limitations</h1>
+                <div class="slide-content">
+                    <div class="reflection-question">
+                        <h3>What could make our model fail in real-world scenarios?</h3>
+                    </div>
+                    <div class="reflection-question">
+                        <h3>How might bias in our training data affect the model's predictions?</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 27: Reflection: Real-World Impact -->
+            <div class="slide">
+                <h1 class="slide-title">Reflection: Real-World Impact</h1>
+                <div class="slide-content">
+                    <div class="reflection-question">
+                        <h3>How can this technology be applied to real-world AI systems?</h3>
+                    </div>
+                    <div class="reflection-question">
+                        <h3>What ethical considerations should we keep in mind when creating AI models?</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 28: Conclusion and Next Steps -->
+            <div class="slide">
+                <h1 class="slide-title">Conclusion & Next Steps</h1>
+                <div class="slide-content">
+                    <p>Congratulations! You've learned how to create your first machine learning model.</p>
+                    <div class="key-concept">
+                        <p><strong>Key Takeaways:</strong></p>
+                        <ul>
+                            <li>ML models learn patterns from data</li>
+                            <li>Data quality directly impacts model performance</li>
+                            <li>Teachable Machine makes ML accessible to everyone</li>
+                        </ul>
+                    </div>
+                    <p>Continue exploring with audio and pose projects, or integrate your model into a web application!</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="prev-btn">Previous</button>
+            <div class="slide-counter">Slide <span id="current-slide">1</span> of <span id="total-slides">28</span></div>
+            <button id="next-btn">Next</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slidesContainer = document.querySelector('.slides-container');
+            const slides = document.querySelectorAll('.slide');
+            const prevButton = document.getElementById('prev-btn');
+            const nextButton = document.getElementById('next-btn');
+            const currentSlideElement = document.getElementById('current-slide');
+            const totalSlidesElement = document.getElementById('total-slides');
+            const progressBar = document.querySelector('.progress-bar');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            totalSlidesElement.textContent = totalSlides;
+            
+            function updateSlide() {
+                slidesContainer.style.transform = `translateX(-${currentSlide * 100}%)`;
+                currentSlideElement.textContent = currentSlide + 1;
+                progressBar.style.width = `${(currentSlide / (totalSlides - 1)) * 100}%`;
+                
+                // Update button states
+                prevButton.disabled = currentSlide === 0;
+                nextButton.disabled = currentSlide === totalSlides - 1;
+            }
+            
+            prevButton.addEventListener('click', function() {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    updateSlide();
+                }
+            });
+            
+            nextButton.addEventListener('click', function() {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    updateSlide();
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowLeft') {
+                    if (currentSlide > 0) {
+                        currentSlide--;
+                        updateSlide();
+                    }
+                } else if (e.key === 'ArrowRight') {
+                    if (currentSlide < totalSlides - 1) {
+                        currentSlide++;
+                        updateSlide();
+                    }
+                }
+            });
+            
+            // Initialize
+            updateSlide();
+        });
+    </script>
+</body>
+</html>
